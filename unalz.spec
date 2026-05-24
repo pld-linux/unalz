@@ -2,7 +2,7 @@ Summary:	Utility for decompressing alzip format files
 Summary(pl.UTF-8):	Narzędzie do dekompresji plików w formacie alzip
 Name:		unalz
 Version:	0.65
-Release:	2
+Release:	3
 License:	BSD
 Group:		Applications/Archiving
 Source0:	https://kippler.com/win/unalz/%{name}-%{version}.tgz
