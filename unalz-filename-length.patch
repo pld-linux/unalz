@@ -1,0 +1,16 @@
+# reject zero/negative fileNameLength in local file header (negative SHORT becomes huge malloc/read)
+# https://sources.debian.org/data/main/u/unalz/0.65-9/debian/patches/filename-length-check.diff
+--- a/UnAlz.cpp
++++ b/UnAlz.cpp
+@@ -431,6 +431,11 @@
+     zipHeader.uncompressedSize      =   unalz_le64toh(zipHeader.uncompressedSize); 
+ 
+ 	// FILE NAME
++	if(zipHeader.head.fileNameLength<=0)
++	{
++		m_nErr = ERR_INVALID_FILENAME_LENGTH;
++		return FALSE;
++	}
+ 	zipHeader.fileName = (char*)malloc(zipHeader.head.fileNameLength+sizeof(char));
+ 	if(zipHeader.fileName==NULL)
+ 	{
